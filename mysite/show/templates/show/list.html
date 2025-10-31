@@ -1,0 +1,115 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <a href="{% url 'members:list' %}" style="text-decoration: none; color: inherit;">Участники группы</a>
+        <div>
+            <form method="get" style="display: flex; gap: 8px; align-items: center;">
+                <input type="text" name="q" value="{{ search_query }}"
+                       placeholder="Поиск по всем полям..."
+                       style="padding: 6px; width: 250px; border: 1px solid #ccc; border-radius: 4px;" />
+                <button type="submit"
+                        style="padding: 6px 12px; background: #1877f2; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                    Найти
+                </button>
+                {% if search_query %}
+                    <a href="{% url 'members:list' %}" style="color: #1877f2; text-decoration: underline; font-size: 14px;">Очистить</a>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+        .search-box {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        .search-box input[type="text"] {
+            padding: 6px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .search-box button {
+            padding: 6px 10px;
+            margin-left: 5px;
+            background: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .pagination {
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    {% if members %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Имя</th>
+                    <th>Дата вступления</th>
+                    <th>Город проживания</th>
+                    <th>Образование</th>
+                    <th>Статус отношений</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for member in members %}
+                    <tr>
+                        <td><a href="{% url 'members:detail' id=member.id %}">{{ member.name }}</a></td>
+                        <td>{{ member.join_date }}</td>
+                        <td>{{ member.city|default:"—" }}</td>
+                        <td>{{ member.education|default:"—" }}</td>
+                        <td>{{ member.relationship|default:"—" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    <!-- Пагинация -->
+    {% if is_paginated %}
+        <div style="margin-top: 20px; text-align: center;">
+            <div style="display: inline-block;">
+                {% if page_obj.has_previous %}
+                    <a href="?page=1" style="text-decoration: none; margin: 0 5px;">&laquo;&laquo;</a>
+                    <a href="?page={{ page_obj.previous_page_number }}" style="text-decoration: none; margin: 0 5px;">&laquo;</a>
+                {% else %}
+                    <span style="margin: 0 5px; color: #ccc;">&laquo;&laquo;</span>
+                    <span style="margin: 0 5px; color: #ccc;">&laquo;</span>
+                {% endif %}
+
+                {% for num in page_obj.paginator.page_range %}
+                    {% if num == page_obj.number %}
+                        <span style="margin: 0 5px; font-weight: bold;">{{ num }}</span>
+                    {% elif num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+                        <a href="?page={{ num }}" style="text-decoration: none; margin: 0 5px;">{{ num }}</a>
+                    {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}" style="text-decoration: none; margin: 0 5px;">&raquo;</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}" style="text-decoration: none; margin: 0 5px;">&raquo;&raquo;</a>
+                {% else %}
+                    <span style="margin: 0 5px; color: #ccc;">&raquo;</span>
+                    <span style="margin: 0 5px; color: #ccc;">&raquo;&raquo;</span>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+
+    {% else %}
+        <p>Нет данных.</p>
+    {% endif %}
+
+</body>
+</html>

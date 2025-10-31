@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ member.name }}</title>
+    <style>dt { font-weight: bold; margin-top: 10px; }</style>
+</head>
+<body>
+    <h1>{{ member.name }}</h1>
+    <p><a href="{{ member.profile_url }}" target="_blank">Открыть профиль в Facebook</a></p>
+
+    <dl>
+        <dt>Дата вступления:</dt>
+        <dd>{{ member.join_date|default:"Неизвестно" }}</dd>
+
+        <dt>Работа:</dt>
+        <dd>{{ member.work|default:"—" }}</dd>
+        <dt>Период работы:</dt>
+        <dd>{{ member.work_period|default:"—" }}</dd>
+
+        <dt>Образование:</dt>
+        <dd>{{ member.education|default:"—" }}</dd>
+        <dt>Период обучения:</dt>
+        <dd>{{ member.education_period|default:"—" }}</dd>
+
+        <dt>Город проживания:</dt>
+        <dd>{{ member.city|default:"—" }}</dd>
+        <dt>Родной город:</dt>
+        <dd>{{ member.hometown|default:"—" }}</dd>
+
+        <dt>Отношения:</dt>
+        <dd>{{ member.relationship|default:"—" }}</dd>
+        <dt>Период отношений:</dt>
+        <dd>{{ member.relationship_since|default:"—" }}</dd>
+
+        <dt>Друзья:</dt>
+        <dd>{{ member.friends_count|default:"—" }}</dd>
+        <dt>Телефон:</dt>
+        <dd>{{ member.phone|default:"—" }}</dd>
+        <dt>Email:</dt>
+        <dd>{{ member.email|default:"—" }}</dd>
+        <dt>YouTube:</dt>
+        <dd>
+            {% if member.youtube %}
+                <a href="https://youtube.com/@{{ member.youtube }}" target="_blank">@{{ member.youtube }}</a>
+            {% else %}
+                —
+            {% endif %}
+        </dd>
+    </dl>
+
+    <p><a href="{% url 'members:list' %}">&larr; Назад к списку</a></p>
+</body>
+</html>
